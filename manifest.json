@@ -1,0 +1,9 @@
+{
+  "name": "KIXI — Gestão de Zunga",
+  "short_name": "KIXI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f6f2",
+  "theme_color": "#f5c400",
+  "description": "Gestão simples de produtos, vendas, despesas e lucros."
+}

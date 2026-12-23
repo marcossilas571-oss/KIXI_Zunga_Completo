@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5c400">
+  <meta name="description" content="KIXI Zunga: controla produtos, vendas, custos e lucros.">
+  <title>KIXI — Gestão de Zunga</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KIXI início"><span class="brand-mark">K</span><span>KIXI<small>ZUNGA</small></span></a>
+    <button class="icon-button" id="exportBtn" title="Exportar cópia de segurança" aria-label="Exportar dados">⇩</button>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">O TEU NEGÓCIO, SOB CONTROLO</p><h1>Bom dia! 👋</h1><p class="muted">Acompanha o movimento da tua zunga.</p></div>
+      <span class="date-chip" id="todayLabel"></span>
+    </section>
+
+    <section class="stats-grid" aria-label="Resumo">
+      <article class="stat-card dark"><span>Vendas registadas</span><strong id="statSales">0</strong><small>transacções</small></article>
+      <article class="stat-card"><span>Lucro líquido</span><strong id="statProfit">0 Kz</strong><small>vendas − custos − despesas</small></article>
+      <article class="stat-card"><span>Valor vendido</span><strong id="statRevenue">0 Kz</strong><small>receita total</small></article>
+      <article class="stat-card"><span>Despesas</span><strong id="statExpenses">0 Kz</strong><small>despesas registadas</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Secções">
+      <button class="tab active" data-view="dashboard">Visão geral</button>
+      <button class="tab" data-view="sales">Vendas</button>
+      <button class="tab" data-view="products">Produtos</button>
+      <button class="tab" data-view="expenses">Despesas</button>
+    </nav>
+
+    <section class="view active" id="view-dashboard">
+      <div class="section-heading"><div><p class="eyebrow">ACÇÕES RÁPIDAS</p><h2>O que vamos fazer?</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-open="sale"><span class="quick-icon">＋</span><b>Registar venda</b><small>Adicionar uma venda</small></button>
+        <button class="quick-card" data-open="product"><span class="quick-icon">▦</span><b>Novo produto</b><small>Guardar preço e custo</small></button>
+        <button class="quick-card" data-open="expense"><span class="quick-icon">↗</span><b>Nova despesa</b><small>Registar um gasto</small></button>
+        <button class="quick-card" data-open="calculator"><span class="quick-icon">％</span><b>Calculadora</b><small>Simular o teu lucro</small></button>
+      </div>
+      <div class="section-heading history-heading"><div><p class="eyebrow">ACTIVIDADE RECENTE</p><h2>Últimos movimentos</h2></div><button class="text-button" data-go="sales">Ver vendas</button></div>
+      <div id="recentList" class="list-card empty">Ainda não existem movimentos. Regista a tua primeira venda.</div>
+      <div class="note"><b>💡 Dica KIXI</b><p>Regista também os custos e as despesas para conheceres o lucro real do teu negócio.</p></div>
+    </section>
+
+    <section class="view" id="view-sales">
+      <div class="section-heading"><div><p class="eyebrow">MOVIMENTO DO NEGÓCIO</p><h2>Vendas</h2></div><button class="primary small" data-open="sale">＋ Nova venda</button></div>
+      <div id="salesList" class="list-card empty">Ainda não registaste vendas.</div>
+    </section>
+
+    <section class="view" id="view-products">
+      <div class="section-heading"><div><p class="eyebrow">O QUE COMERCIALIZAS</p><h2>Produtos</h2></div><button class="primary small" data-open="product">＋ Produto</button></div>
+      <div id="productsList" class="list-card empty">Ainda não adicionaste produtos.</div>
+    </section>
+
+    <section class="view" id="view-expenses">
+      <div class="section-heading"><div><p class="eyebrow">CONTROLO DE GASTOS</p><h2>Despesas</h2></div><button class="primary small" data-open="expense">＋ Despesa</button></div>
+      <div id="expensesList" class="list-card empty">Ainda não registaste despesas.</div>
+    </section>
+
+    <section class="view" id="view-calculator">
+      <div class="section-heading"><div><p class="eyebrow">SIMULAÇÃO</p><h2>Calculadora de lucro</h2></div></div>
+      <form id="calculatorForm" class="panel form-grid">
+        <label>Custo do produto (Kz)<input type="number" id="calcCost" min="0" step="any" placeholder="Ex.: 5000" required></label>
+        <label>Preço de venda (Kz)<input type="number" id="calcPrice" min="0" step="any" placeholder="Ex.: 7000" required></label>
+        <button class="primary full" type="submit">Calcular resultado</button>
+        <div id="calcResult" class="result-box" aria-live="polite">Preenche os valores para simular.</div>
+      </form>
+      <form id="targetForm" class="panel form-grid">
+        <h3>Definir lucro desejado</h3>
+        <label>Custo do produto (Kz)<input type="number" id="targetCost" min="0" step="any" placeholder="Ex.: 5000" required></label>
+        <label>Lucro pretendido (Kz)<input type="number" id="targetProfit" min="0" step="any" placeholder="Ex.: 2000" required></label>
+        <button class="primary full" type="submit">Calcular preço de venda</button>
+        <div id="targetResult" class="result-box" aria-live="polite">O preço sugerido aparecerá aqui.</div>
+      </form>
+    </section>
+
+    <section class="view" id="view-about">
+      <div class="panel"><p class="eyebrow">SOBRE</p><h2>KIXI — Zunga</h2><p>Uma ferramenta simples para ajudar vendedores a acompanhar produtos, vendas, despesas e resultados.</p><p class="muted">Os teus dados ficam guardados neste dispositivo através do armazenamento local do navegador. Exporta regularmente uma cópia de segurança.</p><p class="muted">KIXI não é uma instituição financeira nem substitui a contabilidade profissional.</p></div>
+    </section>
+  </main>
+
+  <footer><button class="text-button" data-go="about">Sobre o KIXI</button><span>Feito com 🇦🇴 · KIXI Zunga</span></footer>
+
+  <dialog id="saleDialog">
+    <form id="saleForm" class="dialog-form">
+      <div class="dialog-head"><div><p class="eyebrow">MOVIMENTO</p><h2>Registar venda</h2></div><button type="button" class="close" data-close>×</button></div>
+      <label>Produto (opcional)<select id="saleProduct"><option value="">Escolher produto ou escrever abaixo</option></select></label>
+      <label>Nome do produto<input id="saleName" maxlength="80" placeholder="Ex.: Tomate"></label>
+      <div class="two-col"><label>Quantidade<input id="saleQty" type="number" min="1" step="1" value="1" required></label><label>Preço unitário (Kz)<input id="salePrice" type="number" min="0" step="any" required></label></div>
+      <label>Custo unitário (Kz)<input id="saleCost" type="number" min="0" step="any" required></label>
+      <p class="form-hint" id="salePreview">Total da venda: 0 Kz</p>
+      <button class="primary full" type="submit">Guardar venda</button>
+    </form>
+  </dialog>
+
+  <dialog id="productDialog">
+    <form id="productForm" class="dialog-form">
+      <div class="dialog-head"><div><p class="eyebrow">INVENTÁRIO SIMPLES</p><h2>Novo produto</h2></div><button type="button" class="close" data-close>×</button></div>
+      <label>Nome do produto<input id="productName" maxlength="80" required placeholder="Ex.: Arroz"></label>
+      <div class="two-col"><label>Custo unitário (Kz)<input id="productCost" type="number" min="0" step="any" required></label><label>Preço de venda (Kz)<input id="productPrice" type="number" min="0" step="any" required></label></div>
+      <button class="primary full" type="submit">Guardar produto</button>
+    </form>
+  </dialog>
+
+  <dialog id="expenseDialog">
+    <form id="expenseForm" class="dialog-form">
+      <div class="dialog-head"><div><p class="eyebrow">SAÍDA DE DINHEIRO</p><h2>Nova despesa</h2></div><button type="button" class="close" data-close>×</button></div>
+      <label>Descrição<input id="expenseName" maxlength="100" required placeholder="Ex.: Transporte"></label>
+      <label>Valor (Kz)<input id="expenseAmount" type="number" min="0.01" step="any" required></label>
+      <button class="primary full" type="submit">Guardar despesa</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+KIXI — Zunga
+============
+
+Ficheiros:
+- index.html: estrutura da aplicação
+- style.css: visual e adaptação a telemóveis
+- script.js: cálculos, produtos, vendas, despesas e armazenamento local
+- manifest.json: metadados PWA
+- sw.js: cache offline quando servido por HTTPS ou localhost
+
+COMO ABRIR NO SPCK EDITOR
+1. Cria/abre um projeto no Spck.
+2. Faz uma cópia de segurança dos ficheiros antigos.
+3. Substitui o conteúdo dos ficheiros pelos ficheiros deste pacote.
+4. Cria também manifest.json e sw.js e cola o conteúdo correspondente.
+5. Confirma que os nomes são exactamente: index.html, style.css, script.js, manifest.json e sw.js.
+6. Abre o Preview.
+
+NOTAS IMPORTANTES
+- Os registos ficam no armazenamento local do navegador/dispositivo. Limpar os dados do navegador pode apagá-los.
+- Usa o botão de exportação (seta para baixo) para descarregar uma cópia JSON regularmente.
+- O Service Worker/offline completo normalmente exige HTTPS ou localhost; o Preview local do editor pode ter limitações.
+- O pacote não inclui sincronização em nuvem, contas, pagamentos ou base de dados online.
+- Os valores são tratados como Kz, mas a aplicação não faz conversão cambial.
